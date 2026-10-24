@@ -1,10 +1,10 @@
-package algorithms.array.meetingScheduler;
+package algorithms.array.intervals.startByStartTime;
 
 import java.util.*;
 
 /******
  * 
- * https://leet                                                                                                                                                                                    code.com/problems/meeting-scheduler/
+ * https://leetcode.com/problems/meeting-scheduler/description/                                                                                                                                                                               code.com/problems/meeting-scheduler/
  *
  * Given the availability time slots arrays slots1 and slots2 of two people and
  * a meeting duration, return the earliest time slot that works for
@@ -57,6 +57,7 @@ public class Array04_MeetingScheduler {
 	                 result.add(intersect_start + duration);
 	                 return result;
 	            }
+				// Move the pointer of the interval that finishes first
 	            if(slots1[i][1] < slots2[j][1]){ //IMPORTANT to compare the end time
 	                i++;
 	            }else{

@@ -1,4 +1,4 @@
-package algorithms.array.meetingScheduler;
+package algorithms.array.intervals.startByStartTime;
 
 import java.util.*;
 import org.testng.annotations.Test;
@@ -47,19 +47,22 @@ public class Array05_IntervalListIntersections {
 		}
 	}
 
-public int[][] intervalIntersection(int[][] firstList, int[][] secondList) {
-        
+    /***
+     * Time complexity: O(M + N)
+     * Space complexity: O(M + N)
+     */
+    public int[][] intervalIntersection(int[][] firstList, int[][] secondList) {
         List<int[]> result = new ArrayList<>();
-        
         int i =0, j =0;
-        
         while(i < firstList.length && j < secondList.length){
-            int intersect_start = Math.max(firstList[i][0], secondList[j][0]);
-            int intersect_end = Math.min(firstList[i][1], secondList[j][1]);
-            
-            if(intersect_start <= intersect_end)
-                result.add(new int[]{intersect_start,intersect_end});
-            
+            int start = Math.max(firstList[i][0], secondList[j][0]);
+            int end = Math.min(firstList[i][1], secondList[j][1]);
+
+            // If start <= end, there is an intersection
+            if(start <= end)
+                result.add(new int[]{start,end});
+
+            // Move the pointer of the interval that finishes first
             if(firstList[i][1] < secondList[j][1]){ //IMPORTANT to compare the end time
                 i++;
             }else{

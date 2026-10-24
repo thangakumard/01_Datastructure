@@ -1,9 +1,7 @@
 package algorithms.hashMap;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+
 /***
 ** https://leetcode.com/problems/time-based-key-value-store
 ***/
@@ -21,7 +19,7 @@ public class HashMap03_Design_TimeMap {
 
     private Map<String, List<Node>> map;
 
-    public TimeMap() {
+    public HashMap03_Design_TimeMap() {
         map = new HashMap<>();
     }
     

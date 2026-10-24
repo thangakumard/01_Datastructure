@@ -21,6 +21,17 @@ package algorithms.string.math;
  * 1 <= str1.length, str2.length <= 1000
  * str1 and str2 consist of English uppercase letters.
  */
+
+/**
+ * Time complexity: O(m+n)
+ *
+ * We need to compare the two concatenations of length O(m+n), it takes O(m+n) time.
+ * We calculate the GCD using binary Euclidean algorithm, it takes log(m⋅n) time.
+ * To sum up, the overall time complexity is O(m+n).
+ *
+ * Space complexity: O(m+n)
+ * We need to compare the two concatenations of length O(m+n).
+ */
 public class Math08_GcdOfStrings {
         public String gcdOfStrings(String str1, String str2) {
             // Check if they have non-zero GCD string.

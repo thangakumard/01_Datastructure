@@ -43,6 +43,10 @@ public class StockSpanner {
         stack = new Stack<>();
     }
 
+    /***
+     * Time Complexity: O(1) - push and pop the stock
+     * Space Complexity: O(n) - In the worst-case scenario (prices in strictly decreasing order), the stack can hold up to $N$ elements.
+     */
     public int next(int price) {
         int span = 1;
         while(!stack.isEmpty() && stack.peek()[0] <= price){

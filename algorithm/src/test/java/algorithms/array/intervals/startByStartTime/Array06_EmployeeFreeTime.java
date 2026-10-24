@@ -1,4 +1,4 @@
-package algorithms.array.meetingScheduler;
+package algorithms.array.intervals.startByStartTime;
 
 import org.testng.annotations.Test;
 

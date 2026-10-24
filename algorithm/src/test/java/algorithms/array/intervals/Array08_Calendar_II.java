@@ -1,4 +1,4 @@
-package algorithms.array.meetingScheduler;
+package algorithms.array.intervals;
 
 import java.util.ArrayList;
 import java.util.List;

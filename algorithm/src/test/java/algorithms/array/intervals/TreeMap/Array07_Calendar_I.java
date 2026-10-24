@@ -1,4 +1,4 @@
-package algorithms.array.meetingScheduler;
+package algorithms.array.intervals.TreeMap;
 
 import java.util.TreeMap;
 

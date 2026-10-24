@@ -52,7 +52,6 @@ import java.util.Queue;
  * Total: O(rows × cols)
  */
 public class orangesRotting {
-    class Solution {
         public int orangesRotting(int[][] grid) {
             int r = grid.length;
             int c = grid[0].length;
@@ -102,5 +101,5 @@ public class orangesRotting {
             return freshOranges == 0? maxTime : -1;
 
         }
-    }
+
 }

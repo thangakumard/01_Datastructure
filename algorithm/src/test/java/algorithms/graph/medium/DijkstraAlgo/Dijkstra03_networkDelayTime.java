@@ -49,7 +49,7 @@ public class Dijkstra03_networkDelayTime {
             res = Math.max(res, delay);
 
             if(mapDelay.containsKey(node)){
-                for(int[] nei : mapDelay.get(node)){
+                    for(int[] nei : mapDelay.get(node)){
                     int neiNode = nei[0]; int neiDelay = nei[1];
                     if(!mapVisited.containsKey(neiNode)){
                         minQueue.add(new int[]{neiNode, neiDelay + delay});

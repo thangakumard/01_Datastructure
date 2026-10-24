@@ -31,7 +31,6 @@ package algorithms.graph.medium.dfs;
  * Space:O(n) — recursion stack
  */
 public class graph_dfs04_findCircleNum {
-    class Solution {
         public int findCircleNum(int[][] isConnected) {
             int n = isConnected.length;
             boolean[] visited = new boolean[n];
@@ -54,5 +53,4 @@ public class graph_dfs04_findCircleNum {
                 }
             }
         }
-    }
 }
