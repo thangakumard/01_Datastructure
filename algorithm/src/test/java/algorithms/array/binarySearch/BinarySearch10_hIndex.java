@@ -25,13 +25,45 @@ package algorithms.array.binarySearch;
  * 1 <= n <= 5000
  * 0 <= citations[i] <= 1000
  */
+
 public class BinarySearch10_hIndex {
-    public int hIndex(int[] c) {
+    /***
+     * Time: O(n)
+     * Space: O(n)
+     */
+        public int hIndex_1(int[] citations) {
+            int n = citations.length;
+            int[] bucket = new int[n + 1];
+
+            for (int c : citations) {
+                if (c >= n) {
+                    bucket[n]++;
+                } else {
+                    bucket[c]++;
+                }
+            }
+
+            int papersCount = 0;
+            for (int h = n; h >= 0; h--) {
+                papersCount += bucket[h];
+                if (papersCount >= h) {
+                    return h;
+                }
+            }
+
+            return 0;
+        }
+
+    /***
+     * Time: O(n log n)
+     * Space: O(1)
+     */
+    public int hIndex_2(int[] c) {
         int low=0 , high = c.length;
         while(low < high){
             int mid = (low+high+1)/2;
             int cnt=0;
-            for(int i=0 ; i<c.length ; i++)
+            for(int i=0 ; i < c.length ; i++)
                 if(c[i] >= mid) cnt++;
             if(cnt >= mid) low = mid;
             else  high=mid-1;

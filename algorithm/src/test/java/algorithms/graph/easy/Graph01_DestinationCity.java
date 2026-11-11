@@ -4,7 +4,9 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /***
  * You are given the array paths, where paths[i] = [cityAi, cityBi] means there exists a direct path going from cityAi to cityBi.
@@ -63,14 +65,45 @@ public class Graph01_DestinationCity {
 
        Assertions.assertThat(destCity(paths)).isEqualTo("Sao Paulo");
     }
+
+    /***
+     * Key Insight
+     *
+     * The destination city is the only city that never appears as a source (cityA).
+     * Every other city has an outgoing edge. So:
+     *
+     * Put every source city into a HashSet.
+     * Scan the destination cities (cityB) and return the one that is not in the set.
+     * Algorithm Used
+     *
+     * Hashing / Set membership (out-degree check). In graph terms, we look for the node with out-degree 0.
+     * No BFS or DFS traversal is needed, because the problem guarantees a single linear path.
+     * Recording which nodes have an outgoing edge is enough.
+     * @param paths
+     * @return
+     */
+    /***
+     * Time: O(n)
+     * Space: O(n)
+     * @param paths
+     * @return
+     */
     public String destCity(List<List<String>> paths) {
-        List<String> cities = new ArrayList<>();
-        for(List<String> path: paths){
-            cities.add(path.get(1));
+        // Step 1: Record every city that has an outgoing path
+        Set<String> sources = new HashSet<>();
+        for (List<String> path : paths) {
+            sources.add(path.get(0));
         }
-        for(List<String> path: paths){
-            cities.remove(path.get(0));
+
+        // Step 2: The destination is the city with no outgoing path
+        for (List<String> path : paths) {
+            String destination = path.get(1);
+            if (!sources.contains(destination)) {
+                return destination;
+            }
         }
-        return cities.iterator().next();
+
+        return ""; // Unreachable given the problem guarantees
     }
+
 }
